@@ -1,0 +1,49 @@
+@startuml
+' 设置类图风格
+skinparam classAttributeIconSize 0
+
+' 定义类：Note
+class Note {
+  - Long id
+  - String title
+  - String content
+  - LocalDateTime createdAt
+  - LocalDateTime updatedAt
+  + Note(String title, String content)
+  + addTag(Tag tag)
+  + removeTag(Tag tag)
+  + getTags(): Set<Tag>
+  + getId(): Long
+  + getTitle(): String
+  + getContent(): String
+  + getCreatedAt(): LocalDateTime
+  + getUpdatedAt(): LocalDateTime
+}
+
+' 定义类：Tag
+class Tag {
+  - Long id
+  - String name
+  + Tag()
+  + Tag(Long id, String name)
+  + getId(): Long
+  + getName(): String
+  + setId(Long id)
+  + setName(String name)
+}
+
+' 定义类：TextNote（继承自Note）
+class TextNote {
+  - String summary
+  + TextNote(String title, String content)
+  + TextNote(String title, String content, String summary)
+  + getSummary(): String
+  + setSummary(String summary)
+}
+
+' 定义关系：Note与Tag是多对多
+Note "0..*" -- "0..*" Tag : 关联
+
+' 定义关系：TextNote继承自Note
+TextNote -|> Note : 继承
+@enduml
